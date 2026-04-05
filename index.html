@@ -1,0 +1,2239 @@
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PantryPal AI | Intelligent Kitchen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+
+    <style>
+        :root {
+            --accent: #00dc82;
+            --accent-glow: rgba(0, 220, 130, 0.15);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #020403;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(0, 220, 130, 0.08), transparent 40%),
+                radial-gradient(circle at 80% 10%, rgba(20, 184, 166, 0.05), transparent 30%);
+            background-attachment: fixed;
+        }
+
+        /* Smooth fade for page transitions */
+        .page-content {
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stagger-1 {
+            animation-delay: 50ms;
+        }
+
+        .stagger-2 {
+            animation-delay: 100ms;
+        }
+
+        .stagger-3 {
+            animation-delay: 150ms;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+                filter: blur(2px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Clean Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Enhanced Glass Utilities */
+        .glass-panel {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(12px);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent-glow);
+        }
+
+        .nav-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(0, 220, 130, 0.1) 0%, rgba(0, 220, 130, 0) 100%);
+            color: #fff;
+            border-left: 2px solid #00dc82;
+        }
+
+        .nav-item.active iconify-icon {
+            color: #00dc82;
+        }
+
+        /* Image Gradient Overlay */
+        .img-gradient::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+        }
+
+        /* Login Screen Styles */
+        .login-screen {
+            background: linear-gradient(135deg, #020403 0%, #0a1f15 50%, #020403 100%);
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .login-glass {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .login-input:focus {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: #00dc82;
+            box-shadow: 0 0 0 3px rgba(0, 220, 130, 0.1);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #00dc82 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 220, 130, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Onboarding Styles */
+        .onboarding-screen {
+            background: linear-gradient(135deg, #020403 0%, #0a1f15 50%, #020403 100%);
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .onboarding-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+
+        .step-indicator.active {
+            background: #00dc82;
+            width: 2rem;
+        }
+
+        .step-indicator.completed {
+            background: #059669;
+        }
+
+        /* Animation Classes */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hidden-screen {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="text-slate-400 antialiased selection:bg-[#00dc82] selection:text-[#020403] overflow-hidden h-screen flex">
+
+    <!-- ==========================================
+         LOGIN / SIGNUP SCREEN
+         ========================================== -->
+    <div id="login-screen" class="login-screen">
+        <div class="w-full max-w-md px-6 py-12">
+            <!-- Logo & Welcome -->
+            <div class="text-center mb-8 animate-slide-up">
+                <div
+                    class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-[#00dc82] to-[#059669] shadow-[0_0_40px_rgba(0,220,130,0.4)] flex items-center justify-center mb-6">
+                    <iconify-icon icon="lucide:leaf" width="40" stroke-width="2" class="text-white"></iconify-icon>
+                </div>
+                <h1 class="text-4xl font-bold text-white mb-3 tracking-tight">PantryPal AI</h1>
+                <p class="text-slate-400 text-lg">Your intelligent kitchen assistant</p>
+            </div>
+
+            <!-- Login/Signup Form -->
+            <div class="login-glass rounded-3xl p-8 animate-slide-up" style="animation-delay: 0.1s;">
+                <!-- Tabs -->
+                <div class="flex gap-2 mb-6 bg-black/20 rounded-xl p-1">
+                    <button id="tab-login" onclick="switchAuthTab('login')"
+                        class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-all bg-[#00dc82] text-[#020403]">
+                        Login
+                    </button>
+                    <button id="tab-signup" onclick="switchAuthTab('signup')"
+                        class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label
+                            class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Email</label>
+                        <input type="email" id="login-email" required placeholder="your@email.com"
+                            class="login-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Password</label>
+                        <input type="password" id="login-password" required placeholder="Enter your password"
+                            class="login-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                    <button type="submit"
+                        class="login-btn w-full py-3.5 rounded-xl text-[#020403] font-semibold text-base shadow-lg">
+                        Login to Your Account
+                    </button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="form-signup" onsubmit="handleSignup(event)" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Full
+                            Name</label>
+                        <input type="text" id="signup-name" required placeholder="John Doe"
+                            class="login-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Email</label>
+                        <input type="email" id="signup-email" required placeholder="your@email.com"
+                            class="login-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Password</label>
+                        <input type="password" id="signup-password" required placeholder="At least 6 characters"
+                            minlength="6"
+                            class="login-input w-full px-4 py-3 rounded-xl text-white placeholder-slate-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Dietary
+                            Preference (Optional)</label>
+                        <select id="signup-dietary"
+                            class="login-input w-full px-4 py-3 rounded-xl text-white focus:outline-none appearance-none cursor-pointer">
+                            <option value="">No preference</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="keto">Keto</option>
+                            <option value="paleo">Paleo</option>
+                            <option value="gluten-free">Gluten-Free</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="login-btn w-full py-3.5 rounded-xl text-[#020403] font-semibold text-base shadow-lg">
+                        Create Your Account
+                    </button>
+                </form>
+
+                <!-- Error Message -->
+                <div id="auth-error"
+                    class="mt-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-sm hidden">
+                </div>
+
+                <!-- Success Message -->
+                <div id="auth-success"
+                    class="mt-4 p-3 rounded-xl bg-[#00dc82]/10 border border-[#00dc82]/20 text-[#00dc82] text-sm hidden">
+                </div>
+            </div>
+
+            <!-- Quick Start Option -->
+            <div class="mt-8 text-center animate-slide-up" style="animation-delay: 0.2s;">
+                <p class="text-slate-500 text-sm mb-3">Or</p>
+                <button onclick="skipAuth()"
+                    class="text-[#00dc82] hover:text-[#00dc82]/80 text-sm font-medium transition-colors underline">
+                    Continue as Guest
+                </button>
+            </div>
+
+            <!-- Features Preview -->
+            <div class="mt-12 grid grid-cols-3 gap-4 animate-slide-up" style="animation-delay: 0.3s;">
+                <div class="text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-[#00dc82]/10 flex items-center justify-center mb-2">
+                        <iconify-icon icon="lucide:chef-hat" width="24" class="text-[#00dc82]"></iconify-icon>
+                    </div>
+                    <p class="text-xs text-slate-500">AI Chef</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-[#00dc82]/10 flex items-center justify-center mb-2">
+                        <iconify-icon icon="lucide:refrigerator" width="24" class="text-[#00dc82]"></iconify-icon>
+                    </div>
+                    <p class="text-xs text-slate-500">Inventory</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 mx-auto rounded-xl bg-[#00dc82]/10 flex items-center justify-center mb-2">
+                        <iconify-icon icon="lucide:book-open" width="24" class="text-[#00dc82]"></iconify-icon>
+                    </div>
+                    <p class="text-xs text-slate-500">Recipes</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ONBOARDING / TUTORIAL SCREEN
+         ========================================== -->
+    <div id="onboarding-screen" class="onboarding-screen hidden-screen">
+        <div class="w-full max-w-4xl px-6 py-12">
+            <!-- Progress Bar -->
+            <div class="flex items-center justify-center gap-3 mb-12">
+                <div id="step-dot-0" class="step-indicator active w-8 h-2 rounded-full bg-[#00dc82]"></div>
+                <div id="step-dot-1" class="step-indicator w-2 h-2 rounded-full bg-slate-700"></div>
+                <div id="step-dot-2" class="step-indicator w-2 h-2 rounded-full bg-slate-700"></div>
+                <div id="step-dot-3" class="step-indicator w-2 h-2 rounded-full bg-slate-700"></div>
+                <div id="step-dot-4" class="step-indicator w-2 h-2 rounded-full bg-slate-700"></div>
+            </div>
+
+            <!-- Step 0: Welcome -->
+            <div id="onboarding-step-0" class="onboarding-step">
+                <div class="onboarding-card rounded-3xl p-12 text-center">
+                    <div
+                        class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-[#00dc82] to-[#059669] shadow-[0_0_40px_rgba(0,220,130,0.4)] flex items-center justify-center mb-6">
+                        <iconify-icon icon="lucide:sparkles" width="48" stroke-width="2"
+                            class="text-white"></iconify-icon>
+                    </div>
+                    <h2 class="text-4xl font-bold text-white mb-4">Welcome to PantryPal AI! 🎉</h2>
+                    <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">
+                        Let's take a quick tour to help you get started. We'll show you how to use your new intelligent
+                        kitchen assistant.
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                            <iconify-icon icon="lucide:chef-hat" width="32"
+                                class="text-[#00dc82] mx-auto mb-2"></iconify-icon>
+                            <p class="text-xs text-slate-400">AI Recipe Generator</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                            <iconify-icon icon="lucide:refrigerator" width="32"
+                                class="text-[#00dc82] mx-auto mb-2"></iconify-icon>
+                            <p class="text-xs text-slate-400">Inventory Tracking</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                            <iconify-icon icon="lucide:book-open" width="32"
+                                class="text-[#00dc82] mx-auto mb-2"></iconify-icon>
+                            <p class="text-xs text-slate-400">Recipe Discovery</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                            <iconify-icon icon="lucide:shopping-cart" width="32"
+                                class="text-[#00dc82] mx-auto mb-2"></iconify-icon>
+                            <p class="text-xs text-slate-400">Smart Shopping Lists</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Inventory -->
+            <div id="onboarding-step-1" class="onboarding-step hidden">
+                <div class="onboarding-card rounded-3xl p-12">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00dc82] to-[#059669] flex items-center justify-center shrink-0">
+                            <iconify-icon icon="lucide:refrigerator" width="32" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-3xl font-bold text-white mb-4">Track Your Inventory 📦</h2>
+                            <p class="text-slate-400 mb-6">
+                                Add all the ingredients you have at home. PantryPal will track expiration dates and
+                                alert you before items go bad.
+                            </p>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <span class="text-[#00dc82] mt-0.5">✓</span>
+                                    <span class="text-slate-300">Add items manually from the Dashboard or Inventory
+                                        page</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-[#00dc82] mt-0.5">✓</span>
+                                    <span class="text-slate-300">Track quantity, category, and expiry dates</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-[#00dc82] mt-0.5">✓</span>
+                                    <span class="text-slate-300">Get visual warnings for expiring items</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: AI Chef -->
+            <div id="onboarding-step-2" class="onboarding-step hidden">
+                <div class="onboarding-card rounded-3xl p-12">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shrink-0">
+                            <iconify-icon icon="lucide:bot" width="32" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-3xl font-bold text-white mb-4">Chat with AI Chef 🤖</h2>
+                            <p class="text-slate-400 mb-6">
+                                Your personal AI-powered culinary assistant. Ask for recipe suggestions based on what
+                                you have, and get instant recipes!
+                            </p>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <span class="text-indigo-400 mt-0.5">💡</span>
+                                    <span class="text-slate-300">"Suggest a recipe for dinner"</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-indigo-400 mt-0.5">💡</span>
+                                    <span class="text-slate-300">"What can I cook with my ingredients?"</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-indigo-400 mt-0.5">💡</span>
+                                    <span class="text-slate-300">"Search for pasta dishes"</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-indigo-400 mt-0.5">💡</span>
+                                    <span class="text-slate-300">"Surprise me with something random"</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Discover -->
+            <div id="onboarding-step-3" class="onboarding-step hidden">
+                <div class="onboarding-card rounded-3xl p-12">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shrink-0">
+                            <iconify-icon icon="lucide:book-open" width="32" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-3xl font-bold text-white mb-4">Discover Recipes 📚</h2>
+                            <p class="text-slate-400 mb-6">
+                                Browse a curated collection of delicious recipes. Click on any recipe to see full
+                                details, ingredients, and step-by-step instructions.
+                            </p>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <span class="text-orange-400 mt-0.5">🍽️</span>
+                                    <span class="text-slate-300">Beautiful recipe cards with images</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-orange-400 mt-0.5">🍽️</span>
+                                    <span class="text-slate-300">Filter by category, cuisine, or difficulty</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-orange-400 mt-0.5">🍽️</span>
+                                    <span class="text-slate-300">Save your favorites for quick access</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Shopping List -->
+            <div id="onboarding-step-4" class="onboarding-step hidden">
+                <div class="onboarding-card rounded-3xl p-12">
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-600 flex items-center justify-center shrink-0">
+                            <iconify-icon icon="lucide:shopping-cart" width="32" class="text-white"></iconify-icon>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-3xl font-bold text-white mb-4">Smart Shopping Lists 🛒</h2>
+                            <p class="text-slate-400 mb-6">
+                                Never forget what you need at the grocery store. Add items, check them off as you shop,
+                                and stay organized.
+                            </p>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <span class="text-blue-400 mt-0.5">✓</span>
+                                    <span class="text-slate-300">Add items you need to buy</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-blue-400 mt-0.5">✓</span>
+                                    <span class="text-slate-300">Check off items as you shop</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="text-blue-400 mt-0.5">✓</span>
+                                    <span class="text-slate-300">Clear completed items with one click</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-8">
+                <button id="btn-skip-tutorial" onclick="completeOnboarding()"
+                    class="px-6 py-3 rounded-xl text-slate-400 hover:text-white transition-colors text-sm font-medium">
+                    Skip Tutorial
+                </button>
+                <div class="flex gap-3">
+                    <button id="btn-prev-step" onclick="prevOnboardingStep()"
+                        class="px-6 py-3 rounded-xl glass-panel text-sm font-medium hidden">
+                        Previous
+                    </button>
+                    <button id="btn-next-step" onclick="nextOnboardingStep()"
+                        class="login-btn px-8 py-3 rounded-xl text-[#020403] font-semibold text-sm shadow-lg">
+                        Next
+                    </button>
+                    <button id="btn-start-app" onclick="completeOnboarding()"
+                        class="login-btn px-8 py-3 rounded-xl text-[#020403] font-semibold text-sm shadow-lg hidden">
+                        Get Started! 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN APP CONTENT (Initially Hidden)
+         ========================================== -->
+    <div id="main-app" class="w-full h-screen flex overflow-hidden hidden-screen">
+
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-72 h-full border-r border-white/5 flex flex-col shrink-0 bg-[#020403]/50 backdrop-blur-xl relative z-20">
+            <div class="p-8 pb-6">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 mb-10 group cursor-default">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00dc82] to-[#059669] shadow-[0_0_15px_rgba(0,220,130,0.3)] flex items-center justify-center text-[#020403] group-hover:scale-105 transition-transform duration-300">
+                        <iconify-icon icon="lucide:leaf" width="20" stroke-width="2.5"></iconify-icon>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-semibold tracking-tight text-white">PantryPal AI</span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-500 font-medium">Workspace</span>
+                    </div>
+                </div>
+
+                <!-- Main Nav -->
+                <nav class="space-y-1.5">
+                    <button onclick="showPage('dashboard')" id="nav-dashboard"
+                        class="nav-item active w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-r-lg hover:bg-white/[0.03] hover:text-white transition-all duration-200 text-left">
+                        <iconify-icon icon="lucide:layout-grid" width="18"></iconify-icon>
+                        <span>Dashboard</span>
+                    </button>
+                    <button onclick="showPage('fridge')" id="nav-fridge"
+                        class="nav-item w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-r-lg hover:bg-white/[0.03] hover:text-white transition-all duration-200 text-left group">
+                        <div class="relative">
+                            <iconify-icon icon="lucide:refrigerator" width="18"></iconify-icon>
+                            <span
+                                class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-500 border border-[#020403]"></span>
+                        </div>
+                        <span>Inventory</span>
+                    </button>
+                    <button onclick="showPage('chef')" id="nav-chef"
+                        class="nav-item w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-r-lg hover:bg-white/[0.03] hover:text-white transition-all duration-200 text-left">
+                        <iconify-icon icon="lucide:chef-hat" width="18"></iconify-icon>
+                        <span>Chef AI</span>
+                    </button>
+                    <button onclick="showPage('recipes')" id="nav-recipes"
+                        class="nav-item w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-r-lg hover:bg-white/[0.03] hover:text-white transition-all duration-200 text-left">
+                        <iconify-icon icon="lucide:book-open" width="18"></iconify-icon>
+                        <span>Discover</span>
+                    </button>
+                    <button onclick="showPage('shopping')" id="nav-shopping"
+                        class="nav-item w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-r-lg hover:bg-white/[0.03] hover:text-white transition-all duration-200 text-left">
+                        <iconify-icon icon="lucide:shopping-cart" width="18"></iconify-icon>
+                        <span>Shopping List</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div
+                class="mt-auto p-4 m-4 mb-6 rounded-xl border border-white/5 bg-gradient-to-b from-white/[0.02] to-transparent">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&amp;w=150&amp;auto=format&amp;fit=crop"
+                            alt="User" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/10">
+                        <div
+                            class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#00dc82] border-2 border-[#020403] rounded-full">
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-white truncate sidebar-name">Alex Morgan</p>
+                        <p class="text-xs text-slate-500 truncate">Pro Plan</p>
+                    </div>
+                    <button onclick="showPage('settings')" id="nav-settings"
+                        class="text-slate-500 hover:text-white transition-colors">
+                        <iconify-icon icon="lucide:settings-2" width="16"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 h-full overflow-hidden relative z-10">
+
+            <!-- PAGE 1: DASHBOARD (Home) -->
+            <div id="page-dashboard"
+                class="page-content h-full overflow-y-auto p-8 lg:p-12 max-w-6xl mx-auto scroll-smooth">
+                <header class="mb-10 flex justify-between items-end animate-[fadeIn_0.6s_ease-out]">
+                    <div>
+                        <h1 class="text-3xl font-medium text-white mb-2 tracking-tight">Overview</h1>
+                        <p class="text-slate-500">Welcome back. Your kitchen efficiency is up 12%.</p>
+                    </div>
+                    <button
+                        class="glass-panel px-4 py-2 rounded-lg text-sm text-white flex items-center gap-2 hover:bg-white/5 transition-all">
+                        <iconify-icon icon="lucide:calendar" class="text-slate-400"></iconify-icon>
+                        <span id="current-date">Loading...</span>
+                    </button>
+                </header>
+
+                <!-- Status Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <!-- Card 1 -->
+                    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group cursor-pointer transition-all duration-300 stagger-1"
+                        onclick="showPage('fridge')">
+                        <div class="absolute top-0 right-0 p-6 opacity-50 group-hover:opacity-100 transition-opacity">
+                            <iconify-icon icon="lucide:arrow-right"
+                                class="text-slate-500 group-hover:text-white -rotate-45 group-hover:rotate-0 transition-transform duration-300"></iconify-icon>
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-xl bg-slate-700/30 border border-slate-600/30 text-slate-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <iconify-icon icon="lucide:package" width="22"></iconify-icon>
+                        </div>
+                        <h3 class="text-3xl font-medium text-white mb-1 tracking-tight" id="dashboard-expiring-count">0
+                            Items</h3>
+                        <p class="text-sm text-slate-500">Add items to track expiry</p>
+                        <div
+                            class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-slate-500/0 via-slate-500/30 to-slate-500/0 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="glass-panel p-6 rounded-2xl relative overflow-hidden group cursor-pointer transition-all duration-300 stagger-2">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-[#00dc82]/10 border border-[#00dc82]/20 text-[#00dc82] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <iconify-icon icon="lucide:wallet" width="22"></iconify-icon>
+                        </div>
+                        <h3 class="text-3xl font-medium text-white mb-1 tracking-tight" id="dashboard-savings">$0.00
+                        </h3>
+                        <p class="text-sm text-slate-500">Start tracking your savings</p>
+                        <div class="flex items-end gap-1 h-6 mt-4 opacity-30">
+                            <div class="w-2 bg-[#00dc82] h-1/4 rounded-t-sm"></div>
+                            <div class="w-2 bg-[#00dc82] h-1/3 rounded-t-sm"></div>
+                            <div class="w-2 bg-[#00dc82] h-1/2 rounded-t-sm"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group cursor-pointer transition-all duration-300 stagger-3"
+                        onclick="showPage('chef')">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <iconify-icon icon="lucide:sparkles" width="22"></iconify-icon>
+                        </div>
+                        <h3 class="text-3xl font-medium text-white mb-1 tracking-tight">Chef AI</h3>
+                        <p class="text-sm text-slate-500">Ready to suggest dinner</p>
+                        <div class="absolute bottom-6 right-6">
+                            <span class="flex h-3 w-3">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-medium text-white">Quick Actions</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-1 gap-4 animate-[fadeIn_0.8s_ease-out]">
+                    <button onclick="openAddModal()"
+                        class="glass-panel p-5 rounded-xl flex items-center gap-5 hover:bg-white/5 transition-all group text-left relative overflow-hidden">
+                        <div
+                            class="w-14 h-14 rounded-lg bg-gradient-to-br from-slate-800 to-slate-900 border border-white/10 flex items-center justify-center text-2xl shadow-lg group-hover:scale-105 transition-transform">
+                            <iconify-icon icon="lucide:plus" class="text-white"></iconify-icon>
+                        </div>
+                        <div>
+                            <span
+                                class="text-white font-medium block text-base group-hover:text-[#00dc82] transition-colors">Add
+                                Manually</span>
+                            <span class="text-xs text-slate-500 mt-1">Log individual ingredients</span>
+                        </div>
+                        <iconify-icon icon="lucide:chevron-right"
+                            class="ml-auto text-slate-600 group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: FRIDGE -->
+            <div id="page-fridge" class="page-content h-full flex flex-col hidden">
+                <!-- Header -->
+                <div class="p-8 pb-4 border-b border-white/5 bg-[#020403]/80 backdrop-blur-xl z-10">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                        <div>
+                            <h1 class="text-2xl font-medium text-white tracking-tight">Inventory</h1>
+                            <p class="text-sm text-slate-500 mt-1">Manage stock and track expiration.</p>
+                        </div>
+                        <button onclick="openAddModal()"
+                            class="bg-[#00dc82] text-[#020403] pl-4 pr-5 py-2 rounded-full text-sm font-semibold hover:bg-[#00dc82]/90 transition-all shadow-[0_0_20px_rgba(0,220,130,0.2)] hover:shadow-[0_0_25px_rgba(0,220,130,0.4)] flex items-center gap-2">
+                            <iconify-icon icon="lucide:plus" width="16"></iconify-icon> Add Item
+                        </button>
+                    </div>
+
+                    <!-- Filters & Search -->
+                    <div class="flex flex-col md:flex-row gap-4 items-center">
+                        <div class="relative flex-1 w-full">
+                            <iconify-icon icon="lucide:search" class="absolute left-3.5 top-3 text-slate-500"
+                                width="16"></iconify-icon>
+                            <input type="text" placeholder="Search ingredients..."
+                                class="w-full glass-input pl-10 pr-4 py-2.5 rounded-lg text-sm text-white placeholder-slate-600 focus:outline-none">
+                        </div>
+                        <div class="flex gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
+                            <button
+                                class="whitespace-nowrap px-4 py-2 rounded-lg bg-white/10 text-white text-xs font-medium border border-white/10 shadow-sm">All
+                                Items</button>
+                            <button
+                                class="whitespace-nowrap px-4 py-2 rounded-lg glass-panel text-slate-400 hover:text-white text-xs font-medium hover:bg-white/5">Produce</button>
+                            <button
+                                class="whitespace-nowrap px-4 py-2 rounded-lg glass-panel text-slate-400 hover:text-white text-xs font-medium hover:bg-white/5">Dairy</button>
+                            <button
+                                class="whitespace-nowrap px-4 py-2 rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20 text-xs font-medium hover:bg-rose-500/20">Expiring</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- List Content -->
+                <div class="flex-1 overflow-y-auto p-8 pt-4">
+                    <div class="glass-panel rounded-xl overflow-hidden shadow-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="text-xs text-slate-500 uppercase tracking-widest border-b border-white/5 bg-white/[0.01]">
+                                    <th class="px-6 py-4 font-medium">Item</th>
+                                    <th class="px-6 py-4 font-medium">Qty</th>
+                                    <th class="px-6 py-4 font-medium">Category</th>
+                                    <th class="px-6 py-4 font-medium">Status</th>
+                                    <th class="px-6 py-4 font-medium text-right"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-list" class="divide-y divide-white/5 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: CHEF AI -->
+            <div id="page-chef" class="page-content h-full flex flex-col hidden max-w-5xl mx-auto">
+                <div
+                    class="p-6 md:p-8 border-b border-white/5 flex items-center gap-4 bg-white/[0.02] backdrop-blur-md">
+                    <div
+                        class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-[0_0_20px_rgba(20,184,166,0.3)]">
+                        <iconify-icon icon="lucide:sparkles" width="22"></iconify-icon>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-medium text-white tracking-tight">PantryPal AI Chef</h1>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#00dc82] animate-pulse"></span>
+                            <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Online • Free Recipe
+                                APIs
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chat-container" class="flex-1 overflow-y-auto p-6 md:p-8 space-y-8">
+                    <!-- AI Welcome Message -->
+                    <div class="flex gap-5 max-w-3xl animate-[fadeIn_0.4s_ease-out]">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex-shrink-0 flex items-center justify-center mt-1">
+                            <iconify-icon icon="lucide:bot" width="16" class="text-indigo-400"></iconify-icon>
+                        </div>
+                        <div class="space-y-2">
+                            <div
+                                class="glass-panel p-6 rounded-2xl rounded-tl-none text-slate-300 leading-relaxed text-sm shadow-lg">
+                                <p class="mb-4">Hello! I'm your PantryPal AI Chef 🍳</p>
+                                <p class="mb-2">I can help you find delicious recipes based on your current inventory.
+                                    Try
+                                    asking:</p>
+                                <ul class="mt-3 space-y-2 text-xs">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00dc82] mt-0.5">•</span>
+                                        <span>"Suggest a recipe for dinner"</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00dc82] mt-0.5">•</span>
+                                        <span>"What can I cook with my ingredients?"</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00dc82] mt-0.5">•</span>
+                                        <span>"Search for pasta dishes"</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-[#00dc82] mt-0.5">•</span>
+                                        <span>"Surprise me with something random"</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <span class="text-[10px] text-slate-600 pl-1">Just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 pt-0">
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-0.5 bg-gradient-to-r from-[#00dc82] to-indigo-500 rounded-xl opacity-20 group-hover:opacity-40 blur transition duration-500">
+                        </div>
+                        <input id="chat-input" type="text" placeholder="Ask PantryPal AI..."
+                            onkeypress="if(event.key === 'Enter') handleUserMessage()"
+                            class="relative w-full bg-[#050a08] border border-white/10 pl-5 pr-14 py-4 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:bg-[#020403] transition-colors">
+                        <button onclick="handleUserMessage()"
+                            class="absolute right-2 top-2 bottom-2 w-10 rounded-lg bg-[#00dc82] text-[#020403] flex items-center justify-center hover:bg-[#00dc82]/90 transition-all shadow-[0_0_15px_rgba(0,220,130,0.3)]">
+                            <iconify-icon icon="lucide:arrow-up" width="20"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: RECIPES -->
+            <div id="page-recipes" class="page-content h-full overflow-y-auto p-8 lg:p-12 hidden">
+                <header class="mb-10">
+                    <h1 class="text-3xl font-medium text-white mb-2 tracking-tight">Discover</h1>
+                    <p class="text-slate-500">Curated recipes based on your inventory.</p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Recipe 1 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer stagger-1 flex flex-col h-full"
+                        onclick="openRecipe('avocado-wellness-bowl')">
+                        <div class="h-56 relative overflow-hidden img-gradient">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                            <div
+                                class="absolute top-4 right-4 bg-black/60 backdrop-blur-md pl-2 pr-3 py-1.5 rounded-full text-xs font-medium text-white border border-white/10 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#00dc82]"></span> 98% Match
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3
+                                class="text-xl font-medium text-white mb-2 group-hover:text-[#00dc82] transition-colors">
+                                Avocado Wellness Bowl</h3>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:clock"></iconify-icon>
+                                    8
+                                    min</span>
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:flame"></iconify-icon>
+                                    320
+                                    kcal</span>
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex -space-x-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🥑</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🥬</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🎃</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🥗</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍅</div>
+                                </div>
+                                <span class="text-xs font-medium text-white">View Details</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 2 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer stagger-2 flex flex-col h-full"
+                        onclick="openRecipe('pepper-stir-fry')">
+                        <div class="h-56 relative overflow-hidden img-gradient">
+                            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=800&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3
+                                class="text-xl font-medium text-white mb-2 group-hover:text-[#00dc82] transition-colors">
+                                Sizzling Pepper Stir-Fry</h3>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:clock"></iconify-icon>
+                                    15
+                                    min</span>
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:flame"></iconify-icon>
+                                    410
+                                    kcal</span>
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex -space-x-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🌶️</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🧅</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍶</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🌰</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🫛</div>
+                                </div>
+                                <span class="text-xs font-medium text-white">View Details</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 3 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer stagger-3 flex flex-col h-full"
+                        onclick="openRecipe('garden-salad')">
+                        <div class="h-56 relative overflow-hidden img-gradient">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3
+                                class="text-xl font-medium text-white mb-2 group-hover:text-[#00dc82] transition-colors">
+                                Midnight Garden Salad</h3>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:clock"></iconify-icon>
+                                    10
+                                    min</span>
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:flame"></iconify-icon>
+                                    180
+                                    kcal</span>
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex -space-x-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🧀</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍅</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍇</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🥬</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🫒</div>
+                                </div>
+                                <span class="text-xs font-medium text-white">View Details</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 4 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer stagger-1 flex flex-col h-full"
+                        onclick="openRecipe('honey-salmon')">
+                        <div class="h-56 relative overflow-hidden img-gradient">
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=800&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3
+                                class="text-xl font-medium text-white mb-2 group-hover:text-[#00dc82] transition-colors">
+                                Honey Glazed Salmon</h3>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:clock"></iconify-icon>
+                                    15
+                                    min</span>
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:flame"></iconify-icon>
+                                    420
+                                    kcal</span>
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex -space-x-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🐟</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍯</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🧄</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍋</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🥦</div>
+                                </div>
+                                <span class="text-xs font-medium text-white">View Details</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 5 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer stagger-2 flex flex-col h-full"
+                        onclick="openRecipe('vegan-bento')">
+                        <div class="h-56 relative overflow-hidden img-gradient">
+                            <img src="https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?q=80&w=800&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3
+                                class="text-xl font-medium text-white mb-2 group-hover:text-[#00dc82] transition-colors">
+                                Zero-Waste Bento Box</h3>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:clock"></iconify-icon>
+                                    10
+                                    min</span>
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:flame"></iconify-icon>
+                                    350
+                                    kcal</span>
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex -space-x-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🫛</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍚</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🥕</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍱</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍘</div>
+                                </div>
+                                <span class="text-xs font-medium text-white">View Details</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe 6 -->
+                    <div class="glass-panel rounded-2xl overflow-hidden group cursor-pointer stagger-3 flex flex-col h-full"
+                        onclick="openRecipe('pesto-linguine')">
+                        <div class="h-56 relative overflow-hidden img-gradient">
+                            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=800&auto=format&fit=crop"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h3
+                                class="text-xl font-medium text-white mb-2 group-hover:text-[#00dc82] transition-colors">
+                                Truffle Pesto Linguine</h3>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-6">
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:clock"></iconify-icon>
+                                    12
+                                    min</span>
+                                <span class="flex items-center gap-1"><iconify-icon icon="lucide:flame"></iconify-icon>
+                                    380
+                                    kcal</span>
+                            </div>
+                            <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex -space-x-2">
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍝</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🌿</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🫙</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🍄</div>
+                                    <div
+                                        class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px]">
+                                        🧀</div>
+                                </div>
+                                <span class="text-xs font-medium text-white">View Details</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: SHOPPING LIST -->
+            <div id="page-shopping" class="page-content h-full overflow-y-auto p-8 lg:p-12 hidden">
+                <header class="mb-10 flex justify-between items-end">
+                    <div>
+                        <h1 class="text-3xl font-medium text-white mb-2 tracking-tight">Shopping List</h1>
+                        <p class="text-slate-500">Track what you need to buy.</p>
+                    </div>
+                    <button onclick="clearCompletedShopping()"
+                        class="text-slate-500 hover:text-white text-sm flex items-center gap-2 transition-colors">
+                        <iconify-icon icon="lucide:trash"></iconify-icon> Clear Completed
+                    </button>
+                </header>
+
+                <div class="max-w-3xl mx-auto">
+                    <!-- Add Input -->
+                    <form onsubmit="handleAddShoppingItem(event)" class="relative mb-8 group">
+                        <div
+                            class="absolute -inset-0.5 bg-gradient-to-r from-[#00dc82] to-blue-500 rounded-xl opacity-20 group-hover:opacity-40 blur transition duration-500">
+                        </div>
+                        <input type="text" id="shopping-input" placeholder="Add cheese, milk, bread..."
+                            class="relative w-full bg-[#050a08] border border-white/10 pl-5 pr-14 py-4 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:bg-[#020403] transition-colors">
+                        <button type="submit"
+                            class="absolute right-2 top-2 bottom-2 w-10 rounded-lg bg-[#00dc82] text-[#020403] flex items-center justify-center hover:bg-[#00dc82]/90 transition-all shadow-[0_0_15px_rgba(0,220,130,0.3)]">
+                            <iconify-icon icon="lucide:plus" width="20"></iconify-icon>
+                        </button>
+                    </form>
+
+                    <!-- List -->
+                    <div class="glass-panel rounded-2xl overflow-hidden p-6 min-h-[300px]">
+                        <ul id="shopping-list" class="space-y-1">
+                            <!-- Items rendered here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 6: SETTINGS / PROFILE -->
+            <div id="page-settings" class="page-content h-full overflow-y-auto p-8 lg:p-12 hidden">
+                <header class="mb-10">
+                    <h1 class="text-3xl font-medium text-white mb-2 tracking-tight">Settings & Profile</h1>
+                    <p class="text-slate-500">Manage your preferences and track your impact.</p>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl">
+                    <!-- Profile & Preferences -->
+                    <div class="space-y-6">
+                        <section class="glass-panel p-8 rounded-3xl">
+                            <h2 class="text-lg font-medium text-white mb-6 flex items-center gap-2">
+                                <iconify-icon icon="lucide:user" class="text-[#00dc82]"></iconify-icon> Profile
+                            </h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <label
+                                        class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Display
+                                        Name</label>
+                                    <input type="text" id="settings-name" value="Alex Morgan"
+                                        class="w-full glass-input px-4 py-3 rounded-xl text-white placeholder-slate-600 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Dietary
+                                        Preferences</label>
+                                    <div class="flex flex-wrap gap-2" id="dietary-options">
+                                        <!-- JS will populate interactive toggle buttons here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Eco Impact Stats -->
+                    <div class="space-y-6">
+                        <section class="glass-panel p-8 rounded-3xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-8 opacity-10">
+                                <iconify-icon icon="lucide:leaf" width="120" class="text-[#00dc82]"></iconify-icon>
+                            </div>
+                            <h2 class="text-lg font-medium text-white mb-6 flex items-center gap-2">
+                                <iconify-icon icon="lucide:sprout" class="text-[#00dc82]"></iconify-icon> Eco Impact
+                            </h2>
+
+                            <div class="grid grid-cols-2 gap-4 mb-8">
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                    <span class="block text-3xl font-bold text-white mb-1">12.5 kg</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">Food Saved</span>
+                                </div>
+                                <div class="bg-white/5 p-4 rounded-xl border border-white/5">
+                                    <span class="block text-3xl font-bold text-[#00dc82] mb-1">32 kg</span>
+                                    <span class="text-xs text-slate-500 uppercase tracking-wider">CO2
+                                        Prevented</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-400 mb-2">
+                                    <span>Monthly Goal</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-[#00dc82] to-emerald-600 w-[85%]">
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <button onclick="saveSettings()"
+                    class="mt-8 bg-[#00dc82] text-[#020403] px-8 py-3 rounded-xl font-semibold hover:shadow-[0_0_20px_rgba(0,220,130,0.3)] transition-all">
+                    Save Changes
+                </button>
+            </div>
+    </div>
+    </div>
+
+    </main>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeRecipeModal()"></div>
+        <div
+            class="glass-panel w-full max-w-2xl max-h-[90vh] rounded-3xl overflow-hidden relative z-10 flex flex-col animate-[fadeIn_0.3s_ease-out]">
+            <button onclick="closeRecipeModal()"
+                class="absolute top-6 right-6 w-10 h-10 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-white/10 transition-colors z-20">
+                <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+            </button>
+
+            <div id="modal-image" class="h-64 shrink-0 relative">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#020403] to-transparent z-10"></div>
+                <img src="" class="w-full h-full object-cover" id="recipe-modal-img">
+            </div>
+
+            <div class="p-8 overflow-y-auto">
+                <div class="flex items-center gap-3 mb-4">
+                    <span id="modal-difficulty"
+                        class="px-3 py-1 rounded-full bg-[#00dc82]/10 text-[#00dc82] text-[10px] font-bold uppercase tracking-wider border border-[#00dc82]/20"></span>
+                    <span id="modal-time" class="text-xs text-slate-400 flex items-center gap-1">
+                        <iconify-icon icon="lucide:clock" width="14"></iconify-icon>
+                        <span></span>
+                    </span>
+                </div>
+
+                <h2 id="modal-title" class="text-3xl font-medium text-white mb-6 tracking-tight"></h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3
+                            class="text-sm font-semibold text-white uppercase tracking-widest mb-4 flex items-center gap-2">
+                            <iconify-icon icon="lucide:shopping-basket" class="text-[#00dc82]"></iconify-icon>
+                            Ingredients
+                        </h3>
+                        <ul id="modal-ingredients" class="space-y-3 text-sm text-slate-400"></ul>
+                    </div>
+                    <div>
+                        <h3
+                            class="text-sm font-semibold text-white uppercase tracking-widest mb-4 flex items-center gap-2">
+                            <iconify-icon icon="lucide:cooking-pot" class="text-[#00dc82]"></iconify-icon>
+                            Instructions
+                        </h3>
+                        <ol id="modal-steps" class="space-y-4 text-sm text-slate-400 list-decimal pl-4"></ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 border-t border-white/5 bg-white/[0.02] flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <iconify-icon icon="lucide:flame" class="text-orange-400"></iconify-icon>
+                    <span id="modal-calories" class="text-sm text-slate-400"></span>
+                </div>
+                <button
+                    class="bg-[#00dc82] text-[#020403] px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-[0_0_20px_rgba(0,220,130,0.3)] transition-all">
+                    I Cooked This
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Item Modal (Outside recipe-modal) -->
+    <div id="add-item-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeAddModal()"></div>
+        <div
+            class="glass-panel w-full max-w-md rounded-3xl overflow-hidden relative z-10 flex flex-col animate-[fadeIn_0.3s_ease-out]">
+            <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                <h2 class="text-xl font-medium text-white">Add Pantry Item</h2>
+                <button onclick="closeAddModal()" class="text-slate-400 hover:text-white transition-colors">
+                    <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+                </button>
+            </div>
+
+            <form onsubmit="handleAddItem(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Item
+                        Name</label>
+                    <input type="text" id="item-name" required placeholder="e.g. Greek Yogurt"
+                        class="w-full glass-input px-4 py-3 rounded-xl text-white placeholder-slate-600 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label
+                            class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Quantity</label>
+                        <input type="text" id="item-qty" required placeholder="e.g. 500g"
+                            class="w-full glass-input px-4 py-3 rounded-xl text-white placeholder-slate-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Category</label>
+                        <select id="item-category"
+                            class="w-full glass-input px-4 py-3 rounded-xl text-white focus:outline-none appearance-none cursor-pointer">
+                            <option value="Produce">Produce</option>
+                            <option value="Dairy">Dairy</option>
+                            <option value="Protein">Protein</option>
+                            <option value="Pantry">Pantry</option>
+                            <option value="Frozen">Frozen</option>
+                            <option value="Beverage">Beverage</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Days
+                        Until Expiry</label>
+                    <input type="number" id="item-expiry" required placeholder="e.g. 7" min="0"
+                        class="w-full glass-input px-4 py-3 rounded-xl text-white placeholder-slate-600 focus:outline-none">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit"
+                        class="w-full bg-[#00dc82] text-[#020403] py-3 rounded-xl font-semibold hover:shadow-[0_0_20px_rgba(0,220,130,0.3)] transition-all flex items-center justify-center gap-2">
+                        <iconify-icon icon="lucide:plus" width="18"></iconify-icon> Add into Inventory
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-confirm-modal" class="fixed inset-0 z-[120] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div
+            class="glass-panel w-full max-w-sm rounded-3xl overflow-hidden relative z-10 animate-[fadeIn_0.3s_ease-out]">
+            <div class="p-8 text-center">
+                <div
+                    class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-600/20 border border-rose-500/30 flex items-center justify-center mb-6">
+                    <iconify-icon icon="lucide:trash-2" width="32" class="text-rose-400"></iconify-icon>
+                </div>
+                <h3 class="text-2xl font-semibold text-white mb-3">Delete Item?</h3>
+                <p id="delete-item-message" class="text-slate-400 mb-8">
+                    Are you sure you want to delete this item? This action cannot be undone.
+                </p>
+                <div class="flex gap-3">
+                    <button onclick="cancelDelete()"
+                        class="flex-1 py-3 rounded-xl bg-white/5 text-slate-300 font-medium border border-white/10 hover:bg-white/10 transition-all">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDelete()"
+                        class="flex-1 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-semibold hover:shadow-[0_0_20px_rgba(244,63,94,0.3)] transition-all">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Side Logic -->
+    <script>
+        window.recipeData = {
+            "avocado-wellness-bowl": {
+                title: "Avocado Wellness Bowl",
+                difficulty: "Easy",
+                time: "8 min",
+                calories: "320 kcal",
+                img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800",
+                ingredients: ["1 Large Avocado", "Mixed Salad Greens", "Pumpkin Seeds", "Lemon Tahini Dressing", "Cucumber Slices"],
+                steps: ["Wash and dry your mixed greens.", "Slice the avocado into thin fans.", "Arrange greens and cucumber in a bowl.", "Top with avocado and pumpkin seeds.", "Drizzle with dressing and serve cold."]
+            },
+            "pepper-stir-fry": {
+                title: "Sizzling Pepper Stir-Fry",
+                difficulty: "Medium",
+                time: "15 min",
+                calories: "410 kcal",
+                img: "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=800",
+                ingredients: ["Bell Peppers (Red/Yellow)", "Red Onion", "Soy Sauce & Ginger", "Sesame Oil", "Snap Peas"],
+                steps: ["Prep all vegetables into thin strips.", "Heat oil in a wok until shimmering.", "Sauté onions and peppers for 5 minutes.", "Add ginger and snap peas, cook 2 mins.", "Deglaze with soy sauce and serve over rice."]
+            },
+            "garden-salad": {
+                title: "Midnight Garden Salad",
+                difficulty: "Easy",
+                time: "10 min",
+                calories: "180 kcal",
+                img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800",
+                ingredients: ["Feta Cheese", "Cherry Tomatoes", "Balsamic Glaze", "Artisan Lettuce", "Black Olives"],
+                steps: ["Tear lettuce into bite-sized pieces.", "Halve the cherry tomatoes.", "Combine all ingredients in a large bowl.", "Crumble feta cheese over the top.", "Finish with a swirl of balsamic glaze."]
+            },
+            "honey-salmon": {
+                title: "Honey Glazed Salmon",
+                difficulty: "Hard",
+                time: "15 min",
+                calories: "420 kcal",
+                img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=800",
+                ingredients: ["Fresh Salmon Fillet", "Raw Honey", "Garlic Cloves", "Lemon Juice", "Asparagus"],
+                steps: ["Season salmon with salt and pepper.", "Sear skin-side down for 4 minutes.", "Mix honey, garlic, and lemon juice.", "Pour glaze over salmon and baste.", "Cook for 3 more minutes until glazed."]
+            },
+            "vegan-bento": {
+                title: "Gourmet Vegan Bento",
+                difficulty: "Medium",
+                time: "10 min",
+                calories: "350 kcal",
+                img: "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?q=80&w=800",
+                ingredients: ["Edamame", "Sushi Rice", "Pickled Radish", "Tofu Steaks", "Roasted Seaweed"],
+                steps: ["Steam rice until fluffy.", "Lightly sear the tofu steaks.", "Arrange ingredients in separate compartments.", "Add picked radish for acidity.", "Serve cold or at room temperature."]
+            },
+            "pesto-linguine": {
+                title: "Truffle Pesto Linguine",
+                difficulty: "Medium",
+                time: "12 min",
+                calories: "380 kcal",
+                img: "https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=800",
+                ingredients: ["Linguine Pasta", "Fresh Basil Pesto", "Truffle Oil", "Mushrooms", "Parmesan"],
+                steps: ["Boil pasta in salted water.", "Sauté mushrooms in olive oil.", "Toss pasta with pesto and mushrooms.", "Add a few drops of truffle oil.", "Garnish with freshly grated parmesan."]
+            }
+        };
+
+        window.openRecipe = function (id) {
+            const recipe = window.recipeData[id];
+            if (!recipe) return;
+
+            document.getElementById('recipe-modal-img').src = recipe.img;
+            document.getElementById('modal-title').innerText = recipe.title;
+            document.getElementById('modal-difficulty').innerText = recipe.difficulty;
+            document.getElementById('modal-time').querySelector('span').innerText = recipe.time;
+            document.getElementById('modal-calories').innerText = recipe.calories;
+
+            // List Ingredients
+            const ingList = document.getElementById('modal-ingredients');
+            ingList.innerHTML = recipe.ingredients.map(ing => `
+                <li class="flex items-center gap-3">
+                    <iconify-icon icon="lucide:check" class="text-[#00dc82] text-xs"></iconify-icon>
+                    ${ing}
+                </li>`).join('');
+
+            // List Steps
+            const stepList = document.getElementById('modal-steps');
+            stepList.innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join('');
+
+            document.getElementById('recipe-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeRecipeModal = function () {
+            document.getElementById('recipe-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.showPage = function (pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            const selectedPage = document.getElementById('page-' + pageId);
+            if (selectedPage) {
+                selectedPage.classList.remove('hidden');
+                selectedPage.style.animation = 'none';
+                selectedPage.offsetHeight;
+                selectedPage.style.animation = null;
+            }
+
+            const selectedNav = document.getElementById('nav-' + pageId);
+            if (selectedNav) selectedNav.classList.add('active');
+        }
+
+        // --- Inventory & Chef AI Logic ---
+        // Logic moved to ai-chef.js
+
+        window.loadInventory = function () {
+            // Always start with empty inventory
+            return [];
+        }
+
+        window.saveInventory = function () {
+            localStorage.setItem('pantry_inventory', JSON.stringify(window.inventoryData));
+            window.renderInventory();
+            window.updateDashboardStats();
+        }
+
+        window.updateDashboardStats = function () {
+            const inventory = window.inventoryData || [];
+            const expiringCount = inventory.filter(item => item.expiry !== undefined && item.expiry <= 2).length;
+
+            const expiringEl = document.getElementById('dashboard-expiring-count');
+            if (expiringEl) {
+                expiringEl.innerText = `${expiringCount} Item${expiringCount !== 1 ? 's' : ''}`;
+            }
+        }
+
+        window.updateCurrentDate = function () {
+            const dateEl = document.getElementById('current-date');
+            if (dateEl) {
+                const now = new Date();
+                const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+                dateEl.innerText = now.toLocaleDateString('en-US', options);
+            }
+        }
+
+        window.inventoryData = window.loadInventory();
+
+        window.renderInventory = function () {
+            const list = document.getElementById('inventory-list');
+            if (!list) return;
+
+            if (window.inventoryData.length === 0) {
+                list.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">Your pantry is empty. Add some items!</td></tr>`;
+                return;
+            }
+
+            list.innerHTML = window.inventoryData.map((item, index) => {
+                let statusClass = "";
+                let dotClass = "";
+
+                let color = 'green'; // Default color
+                let statusText = '';
+
+                if (item.expiry !== undefined) {
+                    if (item.expiry <= 0) { color = 'rose'; statusText = 'Expires Today'; }
+                    else if (item.expiry <= 2) { color = 'orange'; statusText = `${item.expiry} Day${item.expiry === 1 ? '' : 's'} Left`; }
+                    else { color = 'green'; statusText = `${item.expiry} Day${item.expiry === 1 ? '' : 's'} Left`; }
+                } else {
+                    statusText = 'No Expiry'; // Fallback if expiry is not set
+                }
+
+                if (color === 'rose') {
+                    statusClass = "bg-rose-500/10 text-rose-400 border-rose-500/20 shadow-[0_0_10px_rgba(244,63,94,0.1)]";
+                    dotClass = "bg-rose-500 animate-pulse";
+                } else if (color === 'orange') {
+                    statusClass = "bg-orange-500/10 text-orange-400 border-orange-500/20";
+                } else {
+                    statusClass = "bg-[#00dc82]/10 text-[#00dc82] border-[#00dc82]/20";
+                }
+
+                return `
+                <tr class="group hover:bg-white/[0.02] transition-colors cursor-default">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-slate-800 to-slate-900 border border-white/5 flex items-center justify-center text-lg shadow-inner">
+                                ${item.icon || '📦'}
+                            </div>
+                            <span class="font-medium text-white">${item.name}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-slate-400">${item.qty}</td>
+                    <td class="px-6 py-4 text-slate-400">${item.category}</td>
+                    <td class="px-6 py-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${statusClass}">
+                            ${dotClass ? `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>` : ''} 
+                            ${statusText}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                        <button onclick="deleteItem(${index})" class="text-slate-500 hover:text-red-400 p-2 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Item">
+                            <iconify-icon icon="lucide:trash-2" width="18"></iconify-icon>
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        window.openAddModal = function () {
+            document.getElementById('add-item-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeAddModal = function () {
+            document.getElementById('add-item-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-qty').value = '';
+            document.getElementById('item-expiry').value = '';
+        }
+
+        window.handleAddItem = function (e) {
+            e.preventDefault();
+            const name = document.getElementById('item-name').value;
+            const qty = document.getElementById('item-qty').value;
+            const category = document.getElementById('item-category').value;
+            const expiry = parseInt(document.getElementById('item-expiry').value);
+
+            let icon = '📦';
+            if (category === 'Produce') icon = '🥦';
+            else if (category === 'Dairy') icon = '🥛';
+            else if (category === 'Protein') icon = '🥩';
+            else if (category === 'Frozen') icon = '🧊';
+            else if (category === 'Beverage') icon = '🥤';
+
+            const newItem = {
+                name,
+                qty,
+                category,
+                expiry,
+                icon
+            };
+
+            window.inventoryData.push(newItem);
+            window.saveInventory();
+            window.closeAddModal();
+        }
+
+        // Delete confirmation state
+        let deleteIndexToDelete = null;
+
+        window.deleteItem = function (index) {
+            deleteIndexToDelete = index;
+            const item = window.inventoryData[index];
+            document.getElementById('delete-item-message').innerHTML = `Are you sure you want to delete <span class="text-white font-medium">${item.name}</span>? This action cannot be undone.`;
+            document.getElementById('delete-confirm-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.confirmDelete = function () {
+            if (deleteIndexToDelete !== null) {
+                window.inventoryData.splice(deleteIndexToDelete, 1);
+                window.saveInventory();
+                deleteIndexToDelete = null;
+            }
+            document.getElementById('delete-confirm-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.cancelDelete = function () {
+            deleteIndexToDelete = null;
+            document.getElementById('delete-confirm-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.handleUserMessage = async function () {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Add User Message
+            const chatContainer = document.getElementById('chat-container');
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            chatContainer.innerHTML += `
+                <div class="flex gap-5 max-w-3xl ml-auto flex-row-reverse animate-[fadeIn_0.5s_ease-out]">
+                    <div class="w-8 h-8 rounded-lg bg-slate-800 border border-white/10 flex-shrink-0 flex items-center justify-center overflow-hidden mt-1">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-2 text-right">
+                        <div class="bg-gradient-to-br from-[#00dc82] to-[#059669] p-5 rounded-2xl rounded-tr-none text-[#020403] font-medium leading-relaxed text-sm shadow-[0_4px_20px_rgba(0,220,130,0.15)] text-left">
+                            <p>${text}</p>
+                        </div>
+                        <span class="text-[10px] text-slate-600 pr-1">${time}</span>
+                    </div>
+                </div>`;
+
+            input.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // Show Loading State
+            const loadingId = 'loading-' + Date.now();
+            chatContainer.innerHTML += `
+                <div id="${loadingId}" class="flex gap-5 max-w-3xl animate-[fadeIn_0.4s_ease-out]">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex-shrink-0 flex items-center justify-center mt-1">
+                        <iconify-icon icon="lucide:loader-2" width="16" class="text-indigo-400 animate-spin"></iconify-icon>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="glass-panel p-4 rounded-2xl rounded-tl-none text-slate-400 text-sm">
+                            Thinking...
+                        </div>
+                    </div>
+                </div>`;
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            const response = await window.callGeminiAPI(text);
+
+            document.getElementById(loadingId).remove();
+
+            const aiHtml = `
+                <div class="flex gap-5 max-w-3xl animate-[fadeIn_0.4s_ease-out]">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex-shrink-0 flex items-center justify-center mt-1">
+                        <iconify-icon icon="lucide:bot" width="16" class="text-indigo-400"></iconify-icon>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="glass-panel p-6 rounded-2xl rounded-tl-none text-slate-300 leading-relaxed text-sm shadow-lg">
+                            <p class="mb-4">${response.text}</p>
+                            ${response.recipe ? `
+                            <div class="mt-4 p-4 rounded-xl bg-gradient-to-r from-emerald-900/20 to-teal-900/20 border border-white/5 flex items-center gap-4 cursor-pointer hover:border-[#00dc82]/30 transition-colors group" onclick="openRecipe('${response.recipeId}')">
+                                <img src="${response.recipe.img}" class="w-16 h-16 rounded-lg object-cover group-hover:scale-105 transition-transform">
+                                <div>
+                                    <h4 class="text-white font-medium text-base group-hover:text-[#00dc82] transition-colors">${response.recipe.title}</h4>
+                                    <p class="text-xs text-slate-500 mt-1">${response.recipe.time} • ${response.recipe.calories}</p>
+                                </div>
+                                <iconify-icon icon="lucide:chevron-right" class="ml-auto text-slate-600"></iconify-icon>
+                            </div>` : ''}
+                        </div>
+                        <span class="text-[10px] text-slate-600 pl-1">${time}</span>
+                    </div>
+                </div>`;
+
+            chatContainer.innerHTML += aiHtml;
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // --- Shopping List Logic ---
+
+        window.loadShoppingList = function () {
+            const stored = localStorage.getItem('pantry_shopping');
+            if (stored) return JSON.parse(stored);
+            return []; // Start with empty shopping list
+        }
+
+        window.saveShoppingList = function () {
+            localStorage.setItem('pantry_shopping', JSON.stringify(window.shoppingList));
+            window.renderShoppingList();
+        }
+
+        window.shoppingList = window.loadShoppingList();
+
+        window.renderShoppingList = function () {
+            const list = document.getElementById('shopping-list');
+            if (!list) return;
+
+            if (window.shoppingList.length === 0) {
+                list.innerHTML = `<li class="text-center py-8 text-slate-500 text-sm">Your shopping list is empty.</li>`;
+                return;
+            }
+
+            list.innerHTML = window.shoppingList.map((item, index) => `
+                <li class="glass-panel p-4 rounded-xl flex items-center gap-4 group transition-all ${item.checked ? 'opacity-50' : ''}">
+                    <div onclick="toggleShoppingItem(${index})" class="cursor-pointer w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${item.checked ? 'bg-[#00dc82] border-[#00dc82]' : 'border-slate-600 hover:border-[#00dc82]'}">
+                        ${item.checked ? '<iconify-icon icon="lucide:check" class="text-[#020403] text-xs"></iconify-icon>' : ''}
+                    </div>
+                    <span class="flex-1 text-sm font-medium ${item.checked ? 'text-slate-500 line-through' : 'text-white'}">${item.name}</span>
+                    <button onclick="deleteShoppingItem(${index})"  class="text-slate-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity p-1">
+                        <iconify-icon icon="lucide:trash-2" width="16"></iconify-icon>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        window.handleAddShoppingItem = function (e) {
+            e.preventDefault();
+            const input = document.getElementById('shopping-input');
+            const val = input.value.trim();
+            if (!val) return;
+
+            window.shoppingList.unshift({ name: val, checked: false });
+            window.saveShoppingList();
+            input.value = '';
+        }
+
+        window.toggleShoppingItem = function (index) {
+            window.shoppingList[index].checked = !window.shoppingList[index].checked;
+            window.saveShoppingList();
+        }
+
+        window.deleteShoppingItem = function (index) {
+            window.shoppingList.splice(index, 1);
+            window.saveShoppingList();
+        }
+
+        window.clearCompletedShopping = function () {
+            window.shoppingList = window.shoppingList.filter(i => !i.checked);
+            window.saveShoppingList();
+        }
+
+        // --- Settings Logic ---
+
+        window.loadSettings = function () {
+            const stored = localStorage.getItem('pantry_settings');
+            if (stored) return JSON.parse(stored);
+            const user = localStorage.getItem('pantry_user');
+            if (user) {
+                const userData = JSON.parse(user);
+                return {
+                    name: userData.name || "User",
+                    dietary: userData.dietary || []
+                };
+            }
+            return {
+                name: "User",
+                dietary: []
+            };
+        }
+
+        window.userSettings = window.loadSettings();
+
+        window.renderSettings = function () {
+            const nameInput = document.getElementById('settings-name');
+            if (nameInput) nameInput.value = window.userSettings.name;
+
+            const sidebarName = document.querySelector('.sidebar-name');
+            if (sidebarName) sidebarName.innerText = window.userSettings.name;
+
+            const options = ["Vegetarian", "Vegan", "Gluten-Free", "Keto", "Paleo"];
+            const container = document.getElementById('dietary-options');
+            if (!container) return;
+
+            container.innerHTML = options.map(opt => {
+                const active = window.userSettings.dietary.includes(opt);
+                return `<button onclick="toggleDietary('${opt}')" 
+                   class="px-4 py-2 rounded-lg text-xs font-medium border transition-all ${active ? 'bg-[#00dc82]/20 border-[#00dc82] text-[#00dc82]' : 'bg-white/5 border-transparent text-slate-400 hover:bg-white/10'}">
+                   ${opt}
+               </button>`;
+            }).join('');
+        }
+
+        window.toggleDietary = function (opt) {
+            if (window.userSettings.dietary.includes(opt)) {
+                window.userSettings.dietary = window.userSettings.dietary.filter(i => i !== opt);
+            } else {
+                window.userSettings.dietary.push(opt);
+            }
+            window.renderSettings();
+        }
+
+        window.saveSettings = function () {
+            window.userSettings.name = document.getElementById('settings-name').value;
+            localStorage.setItem('pantry_settings', JSON.stringify(window.userSettings));
+            window.renderSettings();
+
+            // Visual Feedback
+            const btn = document.querySelector('#page-settings button[onclick="saveSettings()"]');
+            const originalText = btn.innerText;
+            btn.innerText = 'Saved Successfully';
+            btn.style.backgroundColor = 'white';
+            btn.style.color = 'black';
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = '';
+                btn.style.color = '';
+            }, 2000);
+        }
+
+        // ==========================================
+        // 🔐 AUTHENTICATION & ONBOARDING SYSTEM
+        // ==========================================
+
+        let currentOnboardingStep = 0;
+        const totalOnboardingSteps = 5;
+
+        // Check if user is already logged in or first time
+        window.checkAuthStatus = function () {
+            const user = localStorage.getItem('pantry_user');
+            const hasSeenOnboarding = localStorage.getItem('pantry_onboarding_complete');
+
+            if (user) {
+                // User is logged in
+                const userData = JSON.parse(user);
+                updateUserUI(userData);
+
+                if (hasSeenOnboarding === 'true') {
+                    // Skip login and onboarding, show main app
+                    hideLoginAndOnboarding();
+                    // Initialize app for returning users
+                    window.inventoryData = window.loadInventory();
+                    window.shoppingList = window.loadShoppingList();
+                    window.userSettings = window.loadSettings();
+                    window.updateCurrentDate();
+                    window.renderInventory();
+                    window.renderShoppingList();
+                    window.renderSettings();
+                    window.updateDashboardStats();
+                } else {
+                    // Show onboarding for logged-in user
+                    hideLoginScreen();
+                    showOnboarding();
+                }
+            } else {
+                // Show login screen (default state)
+                showLoginScreen();
+            }
+        }
+
+        // Switch between login and signup tabs
+        window.switchAuthTab = function (tab) {
+            const loginTab = document.getElementById('tab-login');
+            const signupTab = document.getElementById('tab-signup');
+            const loginForm = document.getElementById('form-login');
+            const signupForm = document.getElementById('form-signup');
+            const errorDiv = document.getElementById('auth-error');
+            const successDiv = document.getElementById('auth-success');
+
+            // Hide messages
+            errorDiv.classList.add('hidden');
+            successDiv.classList.add('hidden');
+
+            if (tab === 'login') {
+                loginTab.classList.add('bg-[#00dc82]', 'text-[#020403]');
+                loginTab.classList.remove('text-slate-400');
+                signupTab.classList.remove('bg-[#00dc82]', 'text-[#020403]');
+                signupTab.classList.add('text-slate-400');
+
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                signupTab.classList.add('bg-[#00dc82]', 'text-[#020403]');
+                signupTab.classList.remove('text-slate-400');
+                loginTab.classList.remove('bg-[#00dc82]', 'text-[#020403]');
+                loginTab.classList.add('text-slate-400');
+
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+
+        // Handle Login
+        window.handleLogin = function (e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const errorDiv = document.getElementById('auth-error');
+            const successDiv = document.getElementById('auth-success');
+
+            // Simple validation
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            // Check if user exists in localStorage
+            const users = JSON.parse(localStorage.getItem('pantry_users') || '[]');
+            const user = users.find(u => u.email === email);
+
+            if (!user) {
+                showError('No account found with this email');
+                return;
+            }
+
+            if (user.password !== password) {
+                showError('Incorrect password');
+                return;
+            }
+
+            // Login successful
+            showSuccess('Login successful!');
+            localStorage.setItem('pantry_user', JSON.stringify(user));
+
+            setTimeout(() => {
+                updateUserUI(user);
+                if (localStorage.getItem('pantry_onboarding_complete') === 'true') {
+                    hideLoginAndOnboarding();
+                } else {
+                    hideLoginScreen();
+                    showOnboarding();
+                }
+            }, 500);
+        }
+
+        // Handle Signup
+        window.handleSignup = function (e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const dietary = document.getElementById('signup-dietary').value;
+            const errorDiv = document.getElementById('auth-error');
+            const successDiv = document.getElementById('auth-success');
+
+            // Validation
+            if (!name || !email || !password) {
+                showError('Please fill in all required fields');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters');
+                return;
+            }
+
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('pantry_users') || '[]');
+            if (users.find(u => u.email === email)) {
+                showError('An account with this email already exists');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                dietary: dietary ? [dietary] : [],
+                createdAt: new Date().toISOString()
+            };
+
+            // Save user
+            users.push(newUser);
+            localStorage.setItem('pantry_users', JSON.stringify(users));
+            localStorage.setItem('pantry_user', JSON.stringify(newUser));
+
+            // Show success
+            showSuccess('Account created successfully!');
+
+            setTimeout(() => {
+                updateUserUI(newUser);
+                hideLoginScreen();
+                showOnboarding();
+            }, 500);
+        }
+
+        // Skip authentication (guest mode)
+        window.skipAuth = function () {
+            const guestUser = {
+                id: 'guest-' + Date.now(),
+                name: 'Guest User',
+                email: 'guest@pantrypal.com',
+                dietary: [],
+                isGuest: true
+            };
+
+            localStorage.setItem('pantry_user', JSON.stringify(guestUser));
+            updateUserUI(guestUser);
+            hideLoginScreen();
+            showOnboarding();
+        }
+
+        // Show/Hide Login Screen
+        function showLoginScreen() {
+            document.getElementById('login-screen').classList.remove('hidden-screen');
+            document.getElementById('onboarding-screen').classList.add('hidden-screen');
+            document.getElementById('main-app').classList.add('hidden-screen');
+        }
+
+        function hideLoginScreen() {
+            document.getElementById('login-screen').classList.add('hidden-screen');
+        }
+
+        // Show Onboarding
+        function showOnboarding() {
+            document.getElementById('onboarding-screen').classList.remove('hidden-screen');
+            currentOnboardingStep = 0;
+            updateOnboardingUI();
+        }
+
+        function hideOnboarding() {
+            document.getElementById('onboarding-screen').classList.add('hidden-screen');
+        }
+
+        // Hide both and show main app
+        function hideLoginAndOnboarding() {
+            document.getElementById('login-screen').classList.add('hidden-screen');
+            document.getElementById('onboarding-screen').classList.add('hidden-screen');
+            document.getElementById('main-app').classList.remove('hidden-screen');
+        }
+
+        // Update user UI with their data
+        function updateUserUI(userData) {
+            // Update sidebar name
+            const sidebarName = document.querySelector('.sidebar-name');
+            if (sidebarName) {
+                sidebarName.innerText = userData.name;
+            }
+
+            // Update settings
+            if (userData.dietary && userData.dietary.length > 0) {
+                window.userSettings = window.userSettings || {};
+                window.userSettings.dietary = userData.dietary;
+            }
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('auth-error');
+            const successDiv = document.getElementById('auth-success');
+            successDiv.classList.add('hidden');
+            errorDiv.innerText = message;
+            errorDiv.classList.remove('hidden');
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('auth-success');
+            const errorDiv = document.getElementById('auth-error');
+            errorDiv.classList.add('hidden');
+            successDiv.innerText = message;
+            successDiv.classList.remove('hidden');
+        }
+
+        // Onboarding Navigation
+        window.nextOnboardingStep = function () {
+            if (currentOnboardingStep < totalOnboardingSteps - 1) {
+                // Hide current step
+                document.getElementById(`onboarding-step-${currentOnboardingStep}`).classList.add('hidden');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).classList.remove('active');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).classList.add('completed');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).style.width = '0.5rem';
+
+                // Show next step
+                currentOnboardingStep++;
+                document.getElementById(`onboarding-step-${currentOnboardingStep}`).classList.remove('hidden');
+                document.getElementById(`onboarding-step-${currentOnboardingStep}`).classList.add('animate-slide-in');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).classList.add('active');
+
+                updateOnboardingUI();
+            }
+        }
+
+        window.prevOnboardingStep = function () {
+            if (currentOnboardingStep > 0) {
+                // Hide current step
+                document.getElementById(`onboarding-step-${currentOnboardingStep}`).classList.add('hidden');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).classList.remove('active');
+
+                // Show previous step
+                currentOnboardingStep--;
+                document.getElementById(`onboarding-step-${currentOnboardingStep}`).classList.remove('hidden');
+                document.getElementById(`onboarding-step-${currentOnboardingStep}`).classList.add('animate-slide-in');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).classList.remove('completed');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).classList.add('active');
+                document.getElementById(`step-dot-${currentOnboardingStep}`).style.width = '2rem';
+
+                updateOnboardingUI();
+            }
+        }
+
+        window.completeOnboarding = function () {
+            localStorage.setItem('pantry_onboarding_complete', 'true');
+            hideOnboarding();
+            hideLoginAndOnboarding();
+
+            // Initialize the app with empty data
+            window.inventoryData = window.loadInventory();
+            window.shoppingList = window.loadShoppingList();
+            window.userSettings = window.loadSettings();
+
+            // Initialize dashboard date
+            window.updateCurrentDate();
+
+            window.renderInventory();
+            window.renderShoppingList();
+            window.renderSettings();
+            window.updateDashboardStats();
+        }
+
+        // Update onboarding UI
+        function updateOnboardingUI() {
+            // Update previous button visibility
+            const prevBtn = document.getElementById('btn-prev-step');
+            if (currentOnboardingStep === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            // Update next/start buttons
+            const nextBtn = document.getElementById('btn-next-step');
+            const startBtn = document.getElementById('btn-start-app');
+
+            if (currentOnboardingStep === totalOnboardingSteps - 1) {
+                nextBtn.classList.add('hidden');
+                startBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                startBtn.classList.add('hidden');
+            }
+
+            // Update step text if needed
+            const skipBtn = document.getElementById('btn-skip-tutorial');
+            if (currentOnboardingStep === 0) {
+                skipBtn.innerText = 'Skip Tutorial';
+            } else {
+                skipBtn.innerText = 'Skip';
+            }
+        }
+
+        // Check auth status on load
+        window.checkAuthStatus();
+    </script>
+    <script src="ai-chef.js"></script>
+</body>
+
+</html>
